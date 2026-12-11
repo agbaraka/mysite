@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import jsYaml from 'js-yaml';
+import { load } from 'js-yaml';
 
 const dockerignore = readFileSync('.dockerignore', 'utf8')
     .split('\n')
@@ -15,7 +15,7 @@ test('Hugo config.toml is gone', () => {
 });
 
 test('Personal Website project lists the current stack', () => {
-    const { projects } = jsYaml.load(readFileSync('data.yml', 'utf8'));
+    const { projects } = load(readFileSync('data.yml', 'utf8'));
     const site = projects.find((p) => p.name === 'Personal Website');
     assert.deepEqual(site.tags, ['Vite', 'Tailwind CSS', 'Docker', 'Caddy']);
 });

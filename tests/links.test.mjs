@@ -4,10 +4,10 @@ import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import jsYaml from 'js-yaml';
+import { load } from 'js-yaml';
 
 let html;
-const { resource } = jsYaml.load(readFileSync('data.yml', 'utf8'));
+const { resource } = load(readFileSync('data.yml', 'utf8'));
 
 before(() => {
     execSync('pnpm build', { stdio: 'ignore' });

@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import handlebars from 'vite-plugin-handlebars';
 import { readFileSync } from 'fs';
-import jsYaml from 'js-yaml';
+import { load } from 'js-yaml';
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
@@ -9,7 +9,7 @@ export default defineConfig({
         tailwindcss(),
         handlebars({
             context() {
-                return jsYaml.load(readFileSync('./data.yml', 'utf8'));
+                return load(readFileSync('./data.yml', 'utf8'));
             },
         }),
         {
