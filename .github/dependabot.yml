@@ -9,6 +9,11 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    groups:
+      tailwindcss:
+        patterns:
+          - "tailwindcss"
+          - "@tailwindcss/*"
 
   - package-ecosystem: github-actions
     directory: /
