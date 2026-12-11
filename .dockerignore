@@ -14,8 +14,9 @@
 # Ignore build and deployment scripts (if not needed in the container)
 scripts/
 
-# Ignore Node.js dependencies (installed fresh in the image)
+# Ignore Node.js dependencies and local build output (rebuilt in the image)
 node_modules/
+dist/
 package-lock.json
 yarn.lock
 
