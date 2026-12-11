@@ -3,14 +3,12 @@
 // intrinsic dimensions so the browser can reserve space before CSS loads.
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
-import { execSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { readDist } from './dist.mjs';
 
 let html;
 
 before(() => {
-    execSync('pnpm build', { stdio: 'ignore' });
-    html = readFileSync('dist/index.html', 'utf8');
+    html = readDist('index.html');
 });
 
 const anchors = () => [...html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)];

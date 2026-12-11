@@ -4,20 +4,16 @@
 // Run with: pnpm test
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
-import { execSync } from 'node:child_process';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { readDist, readDistCss } from './dist.mjs';
 
 let html;
 let css;
 let pkg;
 
 before(() => {
-    execSync('pnpm build', { stdio: 'ignore' });
-    html = readFileSync('dist/index.html', 'utf8');
-    css = readdirSync('dist/assets')
-        .filter((f) => f.endsWith('.css'))
-        .map((f) => readFileSync(`dist/assets/${f}`, 'utf8'))
-        .join('\n');
+    html = readDist('index.html');
+    css = readDistCss();
     pkg = JSON.parse(readFileSync('package.json', 'utf8'));
 });
 

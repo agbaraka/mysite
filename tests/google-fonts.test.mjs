@@ -1,15 +1,13 @@
-// Builds the site and checks that the Google Fonts stylesheet uses
-// display=swap and is preceded by preconnect hints.
+// Checks that the Google Fonts stylesheet uses display=swap and is preceded
+// by preconnect hints.
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
-import { execSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { readDist } from './dist.mjs';
 
 let html;
 
 before(() => {
-    execSync('pnpm build', { stdio: 'ignore' });
-    html = readFileSync('dist/index.html', 'utf8');
+    html = readDist('index.html');
 });
 
 const stylesheet = () => html.match(/<link href="(https:\/\/fonts\.googleapis\.com\/css2\?[^"]+)" rel="stylesheet">/);

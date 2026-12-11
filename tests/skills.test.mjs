@@ -1,17 +1,16 @@
-// Builds the site and checks that every skill group in data.yml is rendered
-// in dist/index.html with exactly the same visible text.
+// Checks that every skill group in data.yml is rendered in the built
+// dist/index.html with exactly the same visible text.
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
-import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { load } from 'js-yaml';
+import { readDist } from './dist.mjs';
 
 let html;
 const { skills } = load(readFileSync('data.yml', 'utf8'));
 
 before(() => {
-    execSync('pnpm build', { stdio: 'ignore' });
-    html = readFileSync('dist/index.html', 'utf8');
+    html = readDist('index.html');
 });
 
 const normalize = (text) => text.replace(/\s+/g, ' ').trim();

@@ -1,15 +1,14 @@
-// Builds the site and checks that the favicon referenced by index.html
-// is actually emitted into dist/ (otherwise every page load logs a 404).
+// Checks that the favicon referenced by index.html is actually emitted into
+// dist/ (otherwise every page load logs a 404).
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
-import { execSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
+import { readDist } from './dist.mjs';
 
 let html;
 
 before(() => {
-    execSync('pnpm build', { stdio: 'ignore' });
-    html = readFileSync('dist/index.html', 'utf8');
+    html = readDist('index.html');
 });
 
 test('every <link rel="icon"> points at a file in dist/', () => {

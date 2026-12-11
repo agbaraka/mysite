@@ -1,19 +1,14 @@
-// Builds the site and checks that project descriptions (.item-container) are
-// clamped to two lines with an ellipsis. Browsers only draw the "…" when
-// -webkit-line-clamp is set together with display: -webkit-box.
+// Checks that project descriptions (.item-container) are clamped to two lines
+// with an ellipsis. Browsers only draw the "…" when -webkit-line-clamp is set
+// together with display: -webkit-box.
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
-import { execSync } from 'node:child_process';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readDistCss } from './dist.mjs';
 
 let css;
 
 before(() => {
-    execSync('pnpm build', { stdio: 'ignore' });
-    css = readdirSync('dist/assets')
-        .filter((f) => f.endsWith('.css'))
-        .map((f) => readFileSync(`dist/assets/${f}`, 'utf8'))
-        .join('\n');
+    css = readDistCss();
 });
 
 test('.item-container clamps to two lines with an ellipsis', () => {
