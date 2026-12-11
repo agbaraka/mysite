@@ -1,15 +1,14 @@
 // Regression tests for #34: social icon links need accessible names, the page
 // needs landmarks, and the profile photo needs descriptive alt text and
 // intrinsic dimensions so the browser can reserve space before CSS loads.
+// `pnpm test` builds dist/ once before any test runs.
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
-import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 
 let html;
 
 before(() => {
-    execSync('pnpm build', { stdio: 'ignore' });
     html = readFileSync('dist/index.html', 'utf8');
 });
 

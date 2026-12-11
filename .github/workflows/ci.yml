@@ -41,5 +41,5 @@ jobs:
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
+      # `pnpm test` builds dist/ once before running the test files.
       - run: pnpm test
-      - run: pnpm build

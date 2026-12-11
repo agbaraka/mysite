@@ -1,14 +1,13 @@
-// Builds the site and checks that the Google Fonts stylesheet uses
-// display=swap and is preceded by preconnect hints.
+// Checks that the Google Fonts stylesheet uses display=swap and is preceded
+// by preconnect hints.
+// `pnpm test` builds dist/ once before any test runs.
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
-import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 
 let html;
 
 before(() => {
-    execSync('pnpm build', { stdio: 'ignore' });
     html = readFileSync('dist/index.html', 'utf8');
 });
 

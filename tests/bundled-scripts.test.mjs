@@ -1,9 +1,8 @@
-// Builds the site and verifies that particles.js is bundled instead of
-// loaded from cdnjs, and that the built bundle initializes particles
-// cleanly in strict mode.
+// Verifies the built site bundles particles.js instead of loading it from
+// cdnjs, and that the bundle initializes particles cleanly in strict mode.
+// `pnpm test` builds dist/ once before any test runs.
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
-import { execSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
@@ -11,7 +10,6 @@ let html;
 let bundle;
 
 before(() => {
-    execSync('pnpm build', { stdio: 'ignore' });
     html = readFileSync('dist/index.html', 'utf8');
     const src = html.match(/<script type="module"[^>]*src="([^"]+)"/)?.[1];
     assert.ok(src && existsSync(`dist${src}`), `built module script missing from dist/: ${src}`);

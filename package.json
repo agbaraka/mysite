@@ -8,7 +8,7 @@
     "dev": "vite --port 3000",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test --test-concurrency=1 \"tests/**/*.test.mjs\""
+    "test": "pnpm build && node --test \"tests/**/*.test.mjs\""
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
