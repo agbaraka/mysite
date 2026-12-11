@@ -1,21 +1,19 @@
 // Regression test for #8 (and #31): smooth scrolling is handled natively via
 // CSS scroll-behavior: smooth instead of jump.js, and nav anchor links target
 // existing section IDs so both clicks and deep links land on the section.
-// Run with: pnpm test (which builds dist/ once before any test runs).
+// Run with: pnpm test
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { readDist, readDistCss } from './dist.mjs';
 
 let html;
 let css;
 let pkg;
 
 before(() => {
-    html = readFileSync('dist/index.html', 'utf8');
-    css = readdirSync('dist/assets')
-        .filter((f) => f.endsWith('.css'))
-        .map((f) => readFileSync(`dist/assets/${f}`, 'utf8'))
-        .join('\n');
+    html = readDist('index.html');
+    css = readDistCss();
     pkg = JSON.parse(readFileSync('package.json', 'utf8'));
 });
 

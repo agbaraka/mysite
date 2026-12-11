@@ -1,16 +1,16 @@
 // Checks that every skill group in data.yml is rendered in the built
 // dist/index.html with exactly the same visible text.
-// `pnpm test` builds dist/ once before any test runs.
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { load } from 'js-yaml';
+import { readDist } from './dist.mjs';
 
 let html;
 const { skills } = load(readFileSync('data.yml', 'utf8'));
 
 before(() => {
-    html = readFileSync('dist/index.html', 'utf8');
+    html = readDist('index.html');
 });
 
 const normalize = (text) => text.replace(/\s+/g, ' ').trim();

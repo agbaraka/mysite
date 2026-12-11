@@ -1,14 +1,13 @@
 // Checks that the Google Fonts stylesheet uses display=swap and is preceded
 // by preconnect hints.
-// `pnpm test` builds dist/ once before any test runs.
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readDist } from './dist.mjs';
 
 let html;
 
 before(() => {
-    html = readFileSync('dist/index.html', 'utf8');
+    html = readDist('index.html');
 });
 
 const stylesheet = () => html.match(/<link href="(https:\/\/fonts\.googleapis\.com\/css2\?[^"]+)" rel="stylesheet">/);
