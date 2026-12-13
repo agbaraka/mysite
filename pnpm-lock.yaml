@@ -174,10 +174,6 @@ settings:
 importers:
 
   .:
-    dependencies:
-      particles.js:
-        specifier: ^2.0.0
-        version: 2.0.0
     devDependencies:
       '@tailwindcss/vite':
         specifier: ^4.3.5
@@ -551,9 +547,6 @@ packages:
   neo-async@2.6.2:
     resolution: {integrity: sha512-Yd3UES5mWCSqR+qNT93S3UoYUkqAZ9lLg8a7g9rimsWmYGK8cVToA4/sF3RrshdyV3sAGMXVUmpMYOw+dLpOuw==}
 
-  particles.js@2.0.0:
-    resolution: {integrity: sha512-8e0JIqkRbMMPlFBnF9f+92hX1s07jdkd3tqB8uHE9L+cwGGjIYjQM7QLgt0FQ5MZp6SFFYYDm/Y48pqK3ZvJOQ==}
-
   picocolors@1.1.1:
     resolution: {integrity: sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==}
 
@@ -888,8 +881,6 @@ snapshots:
     optional: true
 
   neo-async@2.6.2: {}
-
-  particles.js@2.0.0: {}
 
   picocolors@1.1.1: {}
 
