@@ -58,12 +58,14 @@ jobs:
 
       - name: Verify Docker serving
         run: |
-          container_id=$(docker run -d --rm -p 127.0.0.1:8080:80 mysite:ci)
+          container_id=$(docker run -d --rm -p 127.0.0.1::80 mysite:ci)
           trap 'docker stop "$container_id" >/dev/null 2>&1 || true' EXIT
+          port=$(docker port "$container_id" 80/tcp | awk -F: 'NR==1 {print $NF}')
+          base_url="http://127.0.0.1:${port}"
 
           ready=false
-          for _ in $(seq 1 20); do
-            if curl -fsS http://127.0.0.1:8080/ >/dev/null 2>&1; then
+          for _ in $(seq 1 40); do
+            if curl -fsS "${base_url}/" >/dev/null 2>&1; then
               ready=true
               break
             fi
@@ -74,8 +76,12 @@ jobs:
             exit 1
           fi
 
+          fetch_headers() {
+            curl -fsS -D - -o /dev/null "$@" | tr -d '\r'
+          }
+
           # Root page: gzip & zstd compression, security headers, no Server header, no immutable cache
-          root_headers=$(curl -fsS -D - -o /dev/null -H 'Accept-Encoding: gzip' http://127.0.0.1:8080/ | tr -d '\r')
+          root_headers=$(fetch_headers -H 'Accept-Encoding: gzip' "${base_url}/")
           echo "$root_headers"
           echo "$root_headers" | grep -qi '^content-encoding: gzip$'
           echo "$root_headers" | grep -qi '^x-content-type-options: nosniff$'
@@ -89,12 +95,12 @@ jobs:
             exit 1
           fi
 
-          zstd_headers=$(curl -fsS -D - -o /dev/null -H 'Accept-Encoding: zstd' http://127.0.0.1:8080/ | tr -d '\r')
+          zstd_headers=$(fetch_headers -H 'Accept-Encoding: zstd' "${base_url}/")
           echo "$zstd_headers" | grep -qi '^content-encoding: zstd$'
 
-          # Content-hashed asset: immutable Cache-Control header
-          assets=(dist/assets/*.css)
-          asset=$(basename "${assets[0]}")
-          asset_headers=$(curl -fsS -D - -o /dev/null "http://127.0.0.1:8080/assets/$asset" | tr -d '\r')
+          # Content-hashed asset served by the container: immutable Cache-Control header
+          asset=$(curl -fsS "${base_url}/" | sed -nE 's/.*href="(\/assets\/[^"]+\.css)".*/\1/p' | sed -n '1p')
+          test -n "$asset"
+          asset_headers=$(fetch_headers "${base_url}${asset}")
           echo "$asset_headers"
           echo "$asset_headers" | grep -qi '^cache-control: public, max-age=31536000, immutable$'
