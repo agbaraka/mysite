@@ -4,11 +4,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { load } from 'js-yaml';
+import { readDockerignore } from './dockerignore.mjs';
 
-const dockerignore = readFileSync('.dockerignore', 'utf8')
-    .split('\n')
-    .map((line) => line.trim())
-    .filter((line) => line && !line.startsWith('#'));
+const dockerignore = readDockerignore();
 
 test('Hugo config.toml is gone', () => {
     assert.equal(existsSync('config.toml'), false);
