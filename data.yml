@@ -1,3 +1,9 @@
+site:
+  url: https://albertshirima.com/
+  title: Albert Shirima | Software Developer
+  description: Albert Shirima is a software developer building cloud-native web applications with Go, PHP, Java, VueJS and Docker. Explore his skills, projects and ways to get in touch.
+  image: https://s.gravatar.com/avatar/aa5bf6a6c5d60c5b7eb2c94b989a9218?s=400
+
 resource:
   email: agbaraka@gmail.com
   image: https://s.gravatar.com/avatar/aa5bf6a6c5d60c5b7eb2c94b989a9218?s=160
